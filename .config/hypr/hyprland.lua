@@ -85,8 +85,8 @@ hl.config({
 		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = { colors = { "rgba(a7c080ee)", "rgba(83c092ee)" }, angle = 45 },
+			inactive_border = "rgba(4f585eaa)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -255,6 +255,12 @@ hl.device({
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+-- Move window with mainMod + Shift + hjkl
+hl.bind(mainMod .. " + Shift + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + Shift + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + Shift + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + Shift + J", hl.dsp.window.move({ direction = "down" }))
+
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -378,6 +384,10 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+hl.on("hyprland.start", function()
+	hl.exec_cmd("vicinae server")
+end)
 
 hl.layer_rule({
 	match = { namespace = "vicinae" },
